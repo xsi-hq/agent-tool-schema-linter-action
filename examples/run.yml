@@ -1,0 +1,19 @@
+name: Run Agent Tool Schema Linter
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: result
+        uses: xsi-hq/agent-tool-schema-linter-action@v1
+        with:
+          apify-token: ${{ secrets.APIFY_TOKEN }}
+          urls: |
+            https://example.com/tools.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tool-schema
+          path: tool-schema
